@@ -27,7 +27,7 @@ exit
 sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
 bind-address            = 127.0.0.1 -> bind-address            = 0.0.0.0
 grabar-salir
-sudo cat /etc/mysql/mysql.conf.d/mysqld.cnfsudo
+sudo cat /etc/mysql/mysql.conf.d/mysqld.cnf
 sudo service mysql restart
 crear bbdd desde workbech
 

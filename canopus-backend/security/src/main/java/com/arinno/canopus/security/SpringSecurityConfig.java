@@ -75,7 +75,7 @@ public class SpringSecurityConfig {
     @Bean
     CorsConfigurationSource configurationSource(){
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.asList("http://13.38.11.148", "http://localhost:4200"));
+        config.setAllowedOrigins(Arrays.asList("http://15.237.214.33", "http://localhost:4200"));
         config.setAllowedMethods(Arrays.asList("POST","GET","PUT","DELETE"));
         config.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
         config.setAllowCredentials(true);

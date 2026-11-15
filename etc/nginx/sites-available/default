@@ -1,0 +1,21 @@
+server {
+    listen 80;
+    server_name _;
+
+    # 1. FRONTEND: Servir Angular
+    location / {
+        root /var/www/html; # Ajusta a tu carpeta 'dist'
+        index index.html;
+        try_files $uri $uri/ /index.html;
+    }
+
+    # 2. BACKEND: Todo lo que empiece por /api va a Spring
+    location /api/ {
+        # Configuración de CORS (Usa la IP exacta, no '*')
+
+        # Configuración de CORS (Usa la IP exacta, no '*')
+        proxy_pass http://127.0.0.1:8080/; # El puerto de tu JAR
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+}

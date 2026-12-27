@@ -66,6 +66,10 @@ La fase 5 retiró los módulos técnicos vacíos (`entities`, `repositories`, `s
 - Frontend: desde `canopus-frontend`, `npm run build`.
 - Backend: desde `canopus-backend`, `.\mvnw.cmd -q -DskipTests compile`.
 
+## Despliegue manual en EC2
+
+Consulta la [guía de despliegue en EC2](GUIA_DESPLIEGUE_EC2.md) para una instalación de pruebas privada, la configuración de MySQL y el procedimiento de actualización. El perfil `prod` requiere las credenciales separadas de Flyway; el perfil `dev` mantiene la configuración local.
+
 ## Pendientes conocidos
 
 - La futura plantilla compañía/usuarios todavía no está generada; su referencia está en [Base de aplicación reutilizable](BASE_APLICACION_REUTILIZABLE.md).

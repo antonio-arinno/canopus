@@ -1,3 +1,6 @@
+DOCUMENTO HISTORICO: no seguir estas instrucciones; incluyen configuraciones antiguas e inseguras.
+Consultar la sección "Despliegue manual en EC2" de APLICACION.md.
+
 Lanzar una instancia ec2.
 Añadir grupo de seguridad:
 	Tipo:		MYSQL/Aurora 3306

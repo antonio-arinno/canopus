@@ -1,13 +1,19 @@
 [Unit]
-Description=Canopus
-After=network.target
+Description=Canopus Spring Boot
+After=network.target mysql.service
+Requires=mysql.service
 
 [Service]
 EnvironmentFile=/etc/canopus/canopus.env
-ExecStart=/usr/bin/java -jar /home/ubuntu/canopus/canopus.jar
-WorkingDirectory=/home/ubuntu/canopus
-User=ubuntu
-Restart=no
+ExecStart=/usr/bin/java -Xms256m -Xmx768m -jar /opt/canopus/canopus.jar
+WorkingDirectory=/opt/canopus
+User=canopus
+Group=canopus
+LogsDirectory=canopus
+Environment=LOGGING_FILE_NAME=/var/log/canopus/canopus.log
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
 
 [Install]
 WantedBy=multi-user.target

@@ -1,3 +1,6 @@
+DOCUMENTO HISTORICO: no seguir estas instrucciones.
+Consultar la sección "Despliegue manual en EC2" de APLICACION.md.
+
 Package json
     "build": "ng build --base-href /canopus-frontend/",
 

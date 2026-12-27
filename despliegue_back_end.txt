@@ -1,3 +1,6 @@
+DOCUMENTO HISTORICO: no seguir estas instrucciones.
+Consultar la sección "Despliegue manual en EC2" de APLICACION.md.
+
 Dentro de la instancia EC2.
 sudo apt install openjdk-21-jdk
 java -versión

@@ -20,6 +20,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.util.StringUtils;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -33,11 +34,14 @@ public class SpringSecurityConfig {
 
     private final AuthenticationConfiguration authenticationConfiguration;
     private final SecretKey jwtSecretKey;
+    private final String allowedOrigins;
 
     SpringSecurityConfig(AuthenticationConfiguration authenticationConfiguration,
-            @Value("${app.jwt.secret}") String encodedJwtSecret) {
+            @Value("${app.jwt.secret}") String encodedJwtSecret,
+            @Value("${app.cors.allowed-origins}") String allowedOrigins) {
         this.authenticationConfiguration = authenticationConfiguration;
         this.jwtSecretKey = TokenJwtConfig.secretKey(encodedJwtSecret);
+        this.allowedOrigins = allowedOrigins;
     }
 
     @Bean
@@ -75,7 +79,7 @@ public class SpringSecurityConfig {
     @Bean
     CorsConfigurationSource configurationSource(){
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(Arrays.asList("http://15.237.214.33", "http://localhost:4200"));
+        config.setAllowedOrigins(Arrays.asList(StringUtils.tokenizeToStringArray(allowedOrigins, ",")));
         config.setAllowedMethods(Arrays.asList("POST","GET","PUT","DELETE"));
         config.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
         config.setAllowCredentials(true);
@@ -91,7 +95,8 @@ public class SpringSecurityConfig {
             this.configurationSource(), "cors configuration source must not be null");
         FilterRegistrationBean<CorsFilter> corsBean = new FilterRegistrationBean<>(
             new CorsFilter(corsConfigurationSource));
-        corsBean.setOrder(Ordered.HIGHEST_PRECEDENCE);
+        // Forwarded headers must be applied before checking the request origin.
+        corsBean.setOrder(Ordered.HIGHEST_PRECEDENCE + 1);
         return corsBean;
     }
 
